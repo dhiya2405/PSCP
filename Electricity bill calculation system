@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+float calculateBill(int units)
+{
+    float amount;
+
+    if (units <= 100)
+        amount = units * 1.50;
+    else if (units <= 200)
+        amount = (100 * 1.50) + (units - 100) * 2.50;
+    else
+        amount = (100 * 1.50) + (100 * 2.50)
+                 + (units - 200) * 4.00;
+
+    return amount + 50;   // Fixed charge
+}
+
+int main()
+{
+    int consumerNo, units;
+    float billAmount;
+
+    printf("===== ELECTRICITY BILL CALCULATION =====\n");
+    printf("Enter consumer number: ");
+    scanf("%d", &consumerNo);
+
+    printf("Enter units consumed: ");
+    scanf("%d", &units);
+
+    if (units < 0)
+    {
+        printf("Invalid units. Please enter a valid value.");
+    }
+    else
+    {
+        billAmount = calculateBill(units);
+
+        printf("\n----- ELECTRICITY BILL -----\n");
+        printf("Consumer Number : %d\n", consumerNo);
+        printf("Units Consumed  : %d\n", units);
+        printf("Fixed Charge    : Rs. 50.00\n");
+        printf("Total Bill      : Rs. %.2f\n", billAmount);
+    }
+
+    return 0;
+}
